@@ -66,8 +66,8 @@ export const AuthView: React.FC<AuthViewProps> = ({ sessionExpired, onAuthentica
         const res = await api.login({ email: email.trim(), password });
         onAuthenticated(res.token);
       } else if (tab === 'signup') {
-        if (!email.trim() || password.length < 8) {
-          setError('Valid email and password (at least 8 characters) are required.');
+        if (!email.trim() || password.length < 10 || password.length > 128) {
+          setError('Valid email and password (10 to 128 characters) are required.');
           setLoading(false);
           return;
         }
@@ -179,10 +179,11 @@ export const AuthView: React.FC<AuthViewProps> = ({ sessionExpired, onAuthentica
                     type={showPassword ? 'text' : 'password'}
                     autoComplete={tab === 'login' ? 'current-password' : 'new-password'}
                     required
-                    minLength={tab === 'signup' ? 8 : undefined}
+                    minLength={tab === 'signup' ? 10 : undefined}
+                    maxLength={tab === 'signup' ? 128 : undefined}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder={tab === 'signup' ? 'At least 8 characters' : 'Enter password'}
+                    placeholder={tab === 'signup' ? '10 to 128 characters' : 'Enter password'}
                     className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 pr-10 text-sm text-[#17212B] focus:border-[#FC641B] focus:outline-none focus:ring-2 focus:ring-[#FC641B]/20"
                   />
                   <button
@@ -194,6 +195,11 @@ export const AuthView: React.FC<AuthViewProps> = ({ sessionExpired, onAuthentica
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
+                {tab === 'signup' && (
+                  <p className="mt-1 text-xs text-[#64748B]">
+                    Password must be between 10 and 128 characters.
+                  </p>
+                )}
               </div>
             </>
           )}
