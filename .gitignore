@@ -1,0 +1,38 @@
+.env
+.env.*
+!.env.example
+*.db*
+__pycache__/
+.pytest_cache/
+.venv/
+*.log
+eval_checkpoint_*.json
+frontend/node_modules/
+frontend/dist/
+
+# Project archives
+*.zip
+*.rar
+
+# Internal development reports
+/PHASE_*
+/TWIGGY_*
+
+# Local evaluation history
+/eval_results_gemini*.json
+/eval_live_sample.json
+/eval_checkpoint*.json
+
+# Local files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.pyc
+__pycache__/
+.venv/
+.env
+node_modules/
+dist/
+.vscode/
+.idea/

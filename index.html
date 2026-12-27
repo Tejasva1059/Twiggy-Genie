@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Twiggy Genie</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f6ee;
+      color: #183b2f;
+      font: 16px system-ui;
+    }
+    header,
+    main {
+      max-width: 1160px;
+      margin: auto;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    header {
+      justify-content: space-between;
+    }
+    strong {
+      font: bold 30px Georgia;
+      letter-spacing: -1px;
+    }
+    em {
+      color: #c84b22;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      align-items: start;
+    }
+    section,
+    aside,
+    dialog {
+      background: white;
+      border: 1px solid #dfdfd2;
+      border-radius: 26px;
+      padding: 26px;
+    }
+    section {
+      display: flex;
+      flex-direction: column;
+      min-height: 74vh;
+    }
+    h1 {
+      font: normal clamp(36px, 4vw, 58px)/1.06 Georgia;
+      margin: 20px 0;
+    }
+    h2 {
+      font: 26px Georgia;
+      margin: 4px 0 20px;
+    }
+    small {
+      font: bold 11px system-ui;
+      letter-spacing: 1.5px;
+      color: #517164;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border-radius: 22px;
+      border: 1px solid #dcded5;
+      padding: 12px 15px;
+      background: white;
+      color: inherit;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      font-size: 14px;
+      margin: 3px;
+    }
+    button:hover {
+      background: #fce3cf;
+    }
+    .go {
+      color: white;
+      background: #174b37;
+    }
+    .go:hover {
+      background: #ac421f;
+    }
+    #log {
+      flex: 1;
+      overflow: auto;
+      max-height: 45vh;
+      margin: 12px 0;
+    }
+    p {
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .msg {
+      border-radius: 16px;
+      padding: 12px 16px;
+      width: fit-content;
+      background: #eef4e9;
+    }
+    .mine {
+      margin-left: auto;
+      background: #ffebdc;
+    }
+    form {
+      display: flex;
+      gap: 5px;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+    }
+    aside {
+      background: #fffcf6;
+    }
+    hr {
+      border: 0;
+      border-top: 1px dashed #ccc;
+      margin: 24px 0;
+    }
+    dialog {
+      width: 410px;
+      color: inherit;
+    }
+    dialog input,
+    dialog select {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+    }
+    dialog::backdrop {
+      background: #15362888;
+    }
+    .badge {
+      background: #ffdfad;
+      border-radius: 40px;
+      display: inline-block;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+    #trace {
+      font: 12px monospace;
+      color: #527369;
+      overflow-wrap: anywhere;
+    }
+    #art {
+      float: right;
+      width: 26%;
+      transform: rotate(12deg);
+    }
+    @media (max-width: 750px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+      section,
+      aside {
+        padding: 18px;
+      }
+      header {
+        padding: 15px;
+      }
+      section {
+        min-height: 58vh;
+      }
+      #art {
+        width: 20%;
+      }
+    }
+  </style>
+  <header>
+    <strong>twiggy <em>genie</em></strong
+    ><button id="account">Profile / Sign in</button>
+  </header>
+  <main>
+    <section>
+      <div id="intro">
+        <svg id="art" viewBox="0 0 180 180" aria-hidden="true">
+          <circle cx="90" cy="90" r="87" fill="#ffe6bd" />
+          <circle
+            cx="90"
+            cy="90"
+            r="66"
+            fill="#fff"
+            stroke="#174b37"
+            stroke-width="3"
+          />
+          <circle cx="90" cy="90" r="53" fill="#d74e24" />
+          <g fill="#ffdf96">
+            <rect x="57" y="54" width="30" height="29" rx="6" />
+            <rect x="99" y="72" width="27" height="27" rx="5" />
+            <rect x="66" y="99" width="30" height="27" rx="5" />
+          </g>
+          <path
+            fill="#235a36"
+            d="M87 92Q52 99 46 80Q71 72 87 92M88 91Q78 54 112 46Q119 73 88 91M95 100Q132 104 119 129Q98 124 95 100"
+          />
+        </svg>
+        <small>DEMO KITCHEN · 01</small>
+        <h1>What are you<br /><em>craving today?</em></h1>
+        <p>Tell me your budget, tastes and timing.</p>
+        <button>Something spicy under ₹300</button
+        ><button>Jain food in 30 min</button><button>Add mysore masala dosa</button>
+      </div>
+      <div id="log" aria-live="polite"></div>
+      <div id="trace"></div>
+      <form id="chat">
+        <input
+          id="promptBox"
+          placeholder="Ask Genie…"
+          required
+          autocomplete="off"
+        /><button class="go">Send ↑</button>
+      </form>
+    </section>
+    <aside>
+      <span class="badge" id="city">Demo</span>
+      <h2 style="margin-top: 24px">Your cart</h2>
+      <div id="lines"></div>
+      <hr />
+      <b id="total">Total · ₹0</b>
+      <p id="prefs"></p>
+      <button id="review" class="go">Review cart</button
+      ><button id="yes" hidden>Yes, confirm</button>
+      <p id="tracking"></p>
+      <hr />
+      <small>HOW IT WORKS</small>
+      <p>
+        Review your meal before confirming. Orders are simulated. No payment is
+        taken.
+      </p>
+    </aside>
+  </main>
+  <dialog id="panel">
+    <h2>Delivery profile</h2>
+    <select id="town">
+      <option>Bengaluru</option>
+      <option>Mumbai</option>
+      <option>Pune</option>
+      <option>Hyderabad</option>
+      <option>Delhi</option>
+      <option>Chennai</option></select
+    ><select id="diet">
+      <option>veg</option>
+      <option>jain</option>
+      <option>eggetarian</option>
+      <option>nonveg</option></select
+    ><input id="address" placeholder="Delivery address" /><input
+      id="avoid"
+      placeholder="Allergens, comma separated"
+    /><input
+      id="budget"
+      type="number"
+      value="500"
+      aria-label="Budget in INR"
+    /><button data-path="eval/token">Start new demo</button>
+    <hr />
+    <input id="email" type="email" placeholder="Email" /><input
+      type="password"
+      id="pass"
+      placeholder="Password (10+ characters)"
+    /><button data-path="signup">Sign up</button
+    ><button data-path="login">Log in</button
+    ><button id="closePanel">Close</button>
+    <p id="error"></p>
+  </dialog>
+  <script>
+    const el = (id) => document.getElementById(id);
+    let token = sessionStorage.token,
+      busy = false,
+      activeConversationId = sessionStorage.conversationId || null,
+      pendingPromptId = null,
+      timer;
+    async function api(path, body) {
+      const r = await fetch("/api/" + path, {
+        method: body ? "POST" : "GET",
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+      if (!r.ok) throw Error("Check your details or sign in again.");
+      return path === "chat" ? r : await r.json();
+    }
+    function line(id, text, cls = "") {
+      let p = document.createElement("p");
+      p.className = cls;
+      p.textContent = text;
+      el(id).append(p);
+      p.scrollIntoView({ block: "nearest" });
+    }
+    async function refresh() {
+      let p = await api("profile"),
+        c = await api("view_cart", {});
+      el("city").textContent = p.city + " · " + p.diet;
+      el("prefs").textContent =
+        "Budget ₹" +
+        p.budget +
+        " · " +
+        (p.allergens.length
+          ? "Avoid " + p.allergens.join(", ")
+          : "No allergens listed");
+      el("lines").textContent = c.items.length ? "" : "Your cart is empty.";
+      for (let d of c.items)
+        line(
+          "lines",
+          c.quantities[d.dish_id] +
+            " × " +
+            d.name +
+            " · ₹" +
+            d.price * c.quantities[d.dish_id],
+        );
+      el("total").textContent = "Total · ₹" + c.total;
+    }
+    async function start(path) {
+      try {
+        let r = await api(path, {
+          city: el("town").value,
+          diet: el("diet").value,
+          address: el("address").value || "City centre",
+          budget: +el("budget").value,
+          allergens: el("avoid")
+            .value.split(",")
+            .map((x) => x.trim())
+            .filter(Boolean),
+          email: el("email").value,
+          password: el("pass").value,
+        });
+        sessionStorage.token = r.token;
+        location.reload();
+      } catch (e) {
+        el("error").textContent = e.message;
+      }
+    }
+    async function send(text, promptId = null) {
+      if (busy) return;
+      busy = true;
+      const effectivePromptId = promptId || pendingPromptId;
+      el("yes").hidden = true;
+      el("yes").disabled = true;
+      pendingPromptId = null;
+      el("promptBox").value = "";
+      line("log", text, "msg mine");
+      el("trace").textContent = "";
+      let candidatePromptId = null;
+      try {
+        let payload = { text };
+        if (activeConversationId) payload.conversation_id = activeConversationId;
+        if (effectivePromptId) payload.prompt_id = effectivePromptId;
+        let response = await api("chat", payload),
+          buf = "",
+          streamBubble = null;
+        for await (let chunk of response.body.pipeThrough(
+          new TextDecoderStream(),
+        )) {
+          buf += chunk;
+          let rows = buf.split("\n");
+          buf = rows.pop();
+          for (let row of rows) {
+            if (!row.trim()) continue;
+            let x = JSON.parse(row);
+            if (x.conversation_id) {
+              activeConversationId = x.conversation_id;
+              sessionStorage.conversationId = activeConversationId;
+            }
+            if (x.tool) el("trace").textContent += " → " + x.tool + " ";
+            for (let k of [
+              "order_confirmation_required",
+              "high_value_confirmation_required",
+              "budget_approval_required",
+              "cancellation_confirmation_required",
+            ]) {
+              if (x[k] && x[k].prompt_id) candidatePromptId = x[k].prompt_id;
+            }
+            if (x.text_chunk) {
+              if (!streamBubble) {
+                streamBubble = document.createElement("p");
+                streamBubble.className = "msg";
+                el("log").append(streamBubble);
+              }
+              streamBubble.textContent += x.text_chunk;
+              streamBubble.scrollIntoView({ block: "nearest" });
+            }
+            if (x.reply) {
+              if (streamBubble) {
+                streamBubble.textContent = x.reply;
+                streamBubble = null;
+              } else {
+                line("log", x.reply, "msg");
+              }
+              if (candidatePromptId && activeConversationId) {
+                try {
+                  await api("chat/ack", {
+                    prompt_id: candidatePromptId,
+                    conversation_id: activeConversationId,
+                  });
+                  pendingPromptId = candidatePromptId;
+                  el("yes").hidden = false;
+                  el("yes").disabled = false;
+                } catch {
+                  pendingPromptId = null;
+                  el("yes").hidden = true;
+                }
+              }
+              if (x.reply.startsWith("Placed · ")) {
+                let id = x.reply.split(" ").pop();
+                clearInterval(timer);
+                el("tracking").textContent = "PLACED";
+                timer = setInterval(async () => {
+                  let o = await api("track_order?order_id=" + id, {});
+                  el("tracking").textContent = o.status;
+                  if (["CANCELLED", "DELIVERED"].includes(o.status))
+                    clearInterval(timer);
+                }, 3000);
+              }
+            }
+          }
+        }
+        await refresh();
+      } catch (e) {
+        line("log", e.message);
+      } finally {
+        busy = false;
+      }
+    }
+    el("chat").onsubmit = (e) => {
+      e.preventDefault();
+      send(el("promptBox").value);
+    };
+    el("account").onclick = () => el("panel").showModal();
+    el("closePanel").onclick = () => el("panel").close();
+    document
+      .querySelectorAll("[data-path]")
+      .forEach((b) => (b.onclick = () => start(b.dataset.path)));
+    document
+      .querySelectorAll("#intro button")
+      .forEach((b) => (b.onclick = () => send(b.textContent)));
+    el("review").onclick = () => send("preview");
+    el("yes").onclick = () => {
+      if (!pendingPromptId) return;
+      const pid = pendingPromptId;
+      el("yes").disabled = true;
+      send("yes", pid);
+    };
+    if (!token) start("eval/token");
+    else refresh().catch(() => el("panel").showModal());
+  </script>
+</html>
